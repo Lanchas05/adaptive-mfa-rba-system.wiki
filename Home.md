@@ -1,4 +1,3 @@
-# Sistema de Autenticación Basada en Riesgo (RBA) con Machine Learning
 
 Bienvenido a la documentación principal del proyecto. Este repositorio recoge el diseño, experimentación, entrenamiento e implementación de un sistema de **Autenticación Basada en Riesgo (Risk-Based Authentication - RBA)** orientado a la mitigación de ataques de robo y suplantación de cuentas (*Account Takeover - ATO*) en el marco de una arquitectura Zero Trust.
 
