@@ -2,7 +2,7 @@ Esta sección documenta el origen, características estructurales y preprocesami
 
 ---
 
-## 1. Origen de los Datos: RBA Dataset
+##  Origen de los Datos: RBA Dataset
 
 El proyecto utiliza el **RBA Dataset** (*Risk-Based Authentication Dataset*), una recopilación pública y estandarizada orientada a la investigación en autenticación adaptativa y detección de intentos de suplantación de identidad (*Account Takeover - ATO*).
 
@@ -12,7 +12,7 @@ El proyecto utiliza el **RBA Dataset** (*Risk-Based Authentication Dataset*), un
 
 ---
 
-## 2. Descripción de Variables Nativas
+##  Descripción de Variables Nativas
 
 El dataset contiene información de telemetría de red, huella digital del cliente (*device fingerprinting*) y estado de la autenticación. Las variables fundamentales analizadas son:
 
@@ -32,7 +32,7 @@ El dataset contiene información de telemetría de red, huella digital del clien
 
 ---
 
-## 3. Limpieza y Tratamiento Inicial de Datos
+##  Limpieza y Tratamiento Inicial de Datos
 
 Previo a la fase de modelado e ingeniería de características, los datos se someten a un tratamiento inicial para asegurar la integridad de los tipos:
 
@@ -45,7 +45,7 @@ Previo a la fase de modelado e ingeniería de características, los datos se som
 
 ---
 
-## 4. Entorno de Ejecución Computacional
+##  Entorno de Ejecución Computacional
 
 Para facilitar la reproducibilidad de los experimentos y el versionado colaborativo, las pruebas se llevan a cabo en el siguiente entorno de trabajo:
 
