@@ -78,3 +78,23 @@ Siguiendo un esquema de versionado semántico (`vX.Y.Z`), se documentan las acci
 * **Acción:** Depuración de variables ruidosas, adición de cruces (`asn_x_country_freq`, `hour_x_country_freq`, `os_x_browser_freq`), evaluación de KNN y plot de curvas ROC con barrido de umbrales (Issue `#17`).
 * **Detalles:** Elevación del ROC-AUC a `0.9205` en *HistGradientBoosting* y análisis de reducción de falsos positivos en la franja de probabilidad `0.65 - 0.70`.
 * **Impacto:** Optimización del clasificador final previo a la matriz de políticas Step-Up MFA.
+
+### v0.3.2 — Escalado a 200k registros, LightGBM/XGBoost y calibración 4× (13 Nov 2026)
+- **Acción:** Ampliación de la ventana muestral a 200.000 accesos, incorporación de LightGBM y XGBoost, y sustitución del balanceo extremo por penalización controlada (`4×`) con regularización L2 (Issues #17, #18).
+- **Detalles:** Inclusión de `ua_freq` e `ip_unique_users_prev` (*Password Spraying*), evaluación conjunta de `ROC-AUC` (~0.92) y `PR-AUC` (~0.57), y descomprensión probabilística para validar los cortes `[0.35, 0.70]`.
+- **Impacto:** Estabilización de las desviaciones en *Permutation Importance* y confirmación del límite de separabilidad en telemetría de red.
+
+### v0.3.3 — Poda intermedia de variables de latencia y dispositivo (16 Nov 2026)
+- **Acción:** Eliminación de 5 variables con aportación marginal o ruidosa (`RTT_clean`, `user_delta_rtt`, `rtt_ratio_user`, `time_since_last_login` e `is_new_device_user`) tras el análisis de *Permutation Importance* (Issue #14)[cite: 14].
+- **Detalles:** Depuración del conjunto base de telemetría de red y contexto (14 señales intermedias) antes de integrar el historial de afinidad por usuario, alcanzando `ROC-AUC = 0.9212` y `PR-AUC = 0.5780` en la evaluación estratificada previa[cite: 14].
+- **Impacto:** Supresión de ruido derivado del 95,57% de nulos en `RTT`, preparando una base limpia para incorporar las variables de comportamiento histórico por cuenta[cite: 14].
+
+### v0.3.4 — Auditoría temporal 60/20/20, eliminación de fuga de datos y vector final de 19 variables (19 Nov 2026)
+- **Acción:** Rediseño integral del *pipeline* hacia validación cronológica estricta (60% Train / 20% Val / 20% Test) sobre 600.000 registros, codificado de frecuencias sin fuga (*leak-free*) y consolidación del **vector definitivo de 19 variables** (Issues #16, #18)[cite: 11, 12, 14].
+- **Detalles:** Incorporación de las 5 señales de afinidad histórica y control de anomalías de cuenta (`user_has_history`, `is_sentinel_user`, `user_country_ratio_prev`, `user_asn_ratio_prev`, `user_ua_ratio_prev`) sobre la base depurada, junto con la comparativa del *Baseline Heurístico (Reglas IAM)* frente a 6 modelos supervisados y simulación operativa **Step-Up MFA**[cite: 11, 12, 14].
+- **Impacto:** Eliminación total de *data leakage*; validación realista en producción (`ROC-AUC = 0.8987` – `0.8998`, `PR-AUC = 0.5141` – `0.5207` en Test futuro), neutralizando el **86,40%** de los ataques y manteniendo sin fricción al **82,49%** de los usuarios legítimos[cite: 11, 12, 14].
+
+### v0.3.5 — Cierre documental del Sprint 3 y planificación de arquitectura MVP (20 Nov 2026)
+- **Acción:** Actualización integral de la Wiki (`SPRINT 3`, `Modelos Supervisados y Métricas de Rendimiento` e `Historial de Versiones`) tras la reunión de seguimiento con el tutor (Issues #19, #20).
+- **Detalles:** Formalización de los criterios de paso a producción (priorización de *Recall* y latencia de inferencia en Test, autenticación MFA agnóstica basada en estándar TOTP, gestión ágil tipo Scrumban/Kanban personal y flujo **GitFlow** hacia el MVP `v1.0.0` en `main`).
+- **Impacto:** Solo documental; cierra la fase de experimentación y deja definida la arquitectura para el desarrollo del backend.
